@@ -126,4 +126,30 @@ python -m pytest tests/ -v
 - Backend tests: **26 passed**
 - Frontend production build: **Successful**
 
-## 📌 Current Implementation
+## 📌 Current Implementation Notes
+
+- Document ingestion supports PDF and TXT files.
+- Retrieval uses BM25 and keyword-based matching, not embedding-based semantic search.
+- Query routing uses rule-based classification and system resource thresholds.
+- Evidence confidence is based on keyword overlap; it is not a guarantee of factual correctness.
+- Query cache is stored in memory and resets when the backend restarts.
+- Search history is stored in SQLite.
+
+## 🔮 Future Improvements
+
+- Semantic search using embedding models.
+- More advanced retrieval and evidence evaluation.
+- Improved adaptive processing strategies.
+- Authentication and user management.
+- Cloud deployment and persistent document storage.
+- Expanded automated testing.
+
+## 👨‍💻 Project
+
+**NEXORA – Adaptive Resource-Aware Local Intelligence Platform**
+
+GitHub: https://github.com/praveen-3208/NEXORA-
+
+---
+
+*Built as a software-based local intelligence platform.*
