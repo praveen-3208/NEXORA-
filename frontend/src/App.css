@@ -139,3 +139,398 @@ footer { display: flex; justify-content: space-between; gap: 10px; color: #64718
   .lower-grid { grid-template-columns: 1fr; }
   footer { flex-direction: column; }
 }
+
+/* NEXORA multi-page navigation and system monitor */
+
+.page-link {
+  display: inline-block;
+  color: #a995ff;
+  font-size: 11px;
+  text-decoration: none;
+  margin: 12px 15px 0 0;
+}
+
+.page-link:hover {
+  color: #ffffff;
+}
+
+.overview-description {
+  color: #a8b5ca;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.overview-history {
+  margin-top: 18px;
+}
+
+.chart-panel {
+  margin-top: 18px;
+}
+
+.chart-container {
+  width: 100%;
+  height: 280px;
+  margin-top: 10px;
+}
+
+.monitor-stats {
+  margin-bottom: 18px;
+}
+
+@media (max-width: 700px) {
+  .chart-container {
+    height: 230px;
+  }
+
+  .page-link {
+    margin-top: 15px;
+  }
+}
+
+/* PS1 Adaptive Routing Page */
+
+.routing-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.routing-form textarea {
+  width: 100%;
+  min-height: 125px;
+  resize: vertical;
+  background: #0b1220;
+  border: 1px solid #2b3951;
+  border-radius: 9px;
+  color: #edf2ff;
+  outline: none;
+  padding: 14px;
+  font-size: 12px;
+}
+
+.routing-form textarea:focus {
+  border-color: #8870ed;
+}
+
+.routing-form button {
+  background: linear-gradient(100deg,#7659ed,#5268e8);
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 17px;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.routing-metrics {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.routing-metric {
+  background: #0b1422;
+  border: 1px solid #27354b;
+  border-radius: 9px;
+  padding: 15px;
+  min-width: 0;
+}
+
+.routing-metric span {
+  color: #8190aa;
+  font-size: 10px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.routing-metric strong {
+  color: #e9edf8;
+  font: 600 19px 'Space Grotesk';
+  overflow-wrap: anywhere;
+}
+
+.routing-badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #51427f;
+  background: #292448;
+  color: #b9aaff;
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.routing-detail {
+  color: #a8b5ca;
+  font-size: 11px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.routing-source {
+  padding: 12px;
+  background: #0b1422;
+  border: 1px solid #27354b;
+  border-radius: 8px;
+  margin-top: 9px;
+}
+
+.routing-source strong {
+  font-size: 11px;
+  color: #dce5f7;
+}
+
+.routing-source p {
+  color: #8998b2;
+  font-size: 10px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .routing-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .routing-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ==================================================
+   NEXORA FINAL DASHBOARD VISUAL ENHANCEMENTS
+   Resource Monitor + PS1 Adaptive Routing
+================================================== */
+
+/* Prominent resource monitoring cards */
+.stat-card {
+  background: linear-gradient(145deg, #17253a, #101827);
+  border: 1px solid #344967;
+  border-radius: 16px;
+  padding: 23px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.20);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  border-color: #6b8fca;
+}
+
+.stat-card > strong {
+  font-size: 32px;
+  color: #ffffff;
+  letter-spacing: -1px;
+}
+
+.stat-top {
+  color: #b2c4df;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Stronger system monitor panels */
+.panel {
+  border-color: #30435f;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.panel-heading h3 {
+  font-size: 17px;
+  color: #f2f6ff;
+}
+
+.panel-heading p {
+  font-size: 12px;
+  color: #a5b5ce;
+}
+
+/* Resource utilization bars */
+.resource-bar {
+  margin: 27px 0;
+}
+
+.resource-bar > div:first-child {
+  font-size: 13px;
+  font-weight: 600;
+  color: #dce8fb;
+  margin-bottom: 12px;
+}
+
+.resource-bar strong {
+  font-size: 15px;
+  color: #ffffff;
+}
+
+.track {
+  height: 13px;
+  background: #26364e;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.track div {
+  border-radius: 20px;
+  box-shadow: 0 0 12px rgba(94, 160, 255, 0.35);
+  transition: width 0.6s ease;
+}
+
+.resource-note {
+  color: #9bacc6;
+  font-size: 11px;
+}
+
+/* PS1 routing workspace */
+.routing-layout {
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.routing-layout > .panel {
+  background: linear-gradient(145deg, #172139, #101827);
+  border: 1px solid #3a426b;
+  border-radius: 17px;
+  padding: 25px;
+}
+
+.routing-form textarea {
+  min-height: 150px;
+  font-size: 14px;
+  line-height: 1.7;
+  border: 1px solid #48557b;
+  background: #0a1120;
+}
+
+.routing-form textarea:focus {
+  border-color: #a18bff;
+  box-shadow: 0 0 0 3px rgba(139, 113, 255, 0.12);
+}
+
+.routing-form button {
+  padding: 13px 20px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.routing-form button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.routing-form button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* PS1 environment metrics */
+.routing-metrics {
+  gap: 14px;
+}
+
+.routing-metric {
+  background: linear-gradient(145deg, #172640, #0b1422);
+  border: 1px solid #354b6b;
+  border-radius: 12px;
+  padding: 18px;
+  transition: border-color 0.2s ease;
+}
+
+.routing-metric:hover {
+  border-color: #8b79e8;
+}
+
+.routing-metric span {
+  color: #a9bad5;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.routing-metric strong {
+  color: #ffffff;
+  font-size: 22px;
+}
+
+/* Routing strategy highlight */
+.routing-badge {
+  padding: 10px 16px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  border-color: #7664d5;
+  background: linear-gradient(100deg, #352c68, #243b68);
+  color: #ded6ff;
+  box-shadow: 0 0 18px rgba(125, 101, 239, 0.16);
+}
+
+/* Answer and execution details */
+.answer-box {
+  background: #111e30;
+  border-color: #344660;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.answer-box h4 {
+  color: #e8edff;
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+
+.routing-detail {
+  color: #c0cde2;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.routing-source {
+  background: #101c2d;
+  border-color: #354660;
+  padding: 15px;
+}
+
+.routing-source strong {
+  color: #c9bbff;
+  font-size: 12px;
+}
+
+.routing-source p {
+  color: #aab9d0;
+  font-size: 11px;
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+  .routing-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .routing-layout > .panel {
+    padding: 17px;
+  }
+
+  .routing-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat-card > strong {
+    font-size: 24px;
+  }
+}
+
+/* PS1 Adaptive Routing Page */

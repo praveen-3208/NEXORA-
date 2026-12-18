@@ -1,0 +1,27 @@
+﻿NEXORA PROJECT KNOWLEDGE DOCUMENT
+
+NEXORA is an adaptive, resource-aware local intelligence platform.
+
+CPU MONITORING:
+NEXORA monitors CPU utilization and reports current CPU usage as a percentage.
+
+RAM MONITORING:
+NEXORA monitors available system memory and reports available RAM in gigabytes.
+
+QUERY ROUTING:
+NEXORA uses a FAST routing strategy for simple queries.
+It uses more advanced local AI processing for complex queries when available.
+
+KNOWLEDGE RETRIEVAL:
+NEXORA supports document upload and knowledge search.
+The knowledge engine retrieves relevant evidence from uploaded documents.
+
+CACHE:
+NEXORA supports response caching to reduce repeated query processing time.
+
+EVIDENCE VERIFICATION:
+NEXORA evaluates retrieved evidence using query-term coverage and evidence relevance.
+Its confidence score measures retrieval support, not guaranteed factual correctness.
+
+OFFLINE OPERATION:
+NEXORA supports local processing and retrieval when external connectivity is unavailable.

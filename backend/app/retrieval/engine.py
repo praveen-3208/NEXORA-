@@ -2,9 +2,28 @@
 from pathlib import Path
 import re
 import hashlib
+import shutil
 
 import pymupdf
+import pytesseract
+from PIL import Image
+from io import BytesIO
 from rank_bm25 import BM25Okapi
+
+
+# Configure Tesseract on Windows.
+WINDOWS_TESSERACT = Path(
+    r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+)
+
+if WINDOWS_TESSERACT.exists():
+    pytesseract.pytesseract.tesseract_cmd = str(
+        WINDOWS_TESSERACT
+    )
+elif shutil.which("tesseract"):
+    pytesseract.pytesseract.tesseract_cmd = (
+        shutil.which("tesseract")
+    )
 
 
 class KnowledgeEngine:
@@ -38,16 +57,61 @@ class KnowledgeEngine:
 
     def _get_file_hash(self, content):
 
-        normalized_content = " ".join(
-            content.decode(
-                "utf-8",
-                errors="ignore"
-            ).split()
-        ).lower()
+        return hashlib.sha256(content).hexdigest()
 
-        return hashlib.sha256(
-            normalized_content.encode("utf-8")
-        ).hexdigest()
+    def _extract_pdf_pages(self, path):
+
+        pages = []
+
+        with pymupdf.open(path) as pdf:
+
+            for page_number, page in enumerate(
+                pdf,
+                start=1
+            ):
+
+                # First try normal PDF text extraction.
+                text = page.get_text().strip()
+
+                # If the page has no text, use OCR.
+                if not text:
+
+                    print(
+                        f"NEXORA: Running OCR on "
+                        f"{path.name}, page {page_number}"
+                    )
+
+                    pix = page.get_pixmap(
+                        matrix=pymupdf.Matrix(2, 2),
+                        alpha=False
+                    )
+
+                    image = Image.open(
+                        BytesIO(pix.tobytes("png"))
+                    )
+
+                    try:
+                        text = pytesseract.image_to_string(
+                            image,
+                            config="--psm 3"
+                        ).strip()
+
+                    except pytesseract.TesseractNotFoundError:
+                        print(
+                            "NEXORA WARNING: Tesseract "
+                            "was not found. OCR skipped."
+                        )
+                        text = ""
+
+                    except Exception as exc:
+                        print(
+                            f"NEXORA OCR ERROR: {exc}"
+                        )
+                        text = ""
+
+                pages.append((page_number, text))
+
+        return pages
 
     def add_document(self, file_path):
 
@@ -82,18 +146,7 @@ class KnowledgeEngine:
 
         if extension == ".pdf":
 
-            pages = []
-
-            with pymupdf.open(path) as pdf:
-
-                for page_number, page in enumerate(
-                    pdf,
-                    start=1
-                ):
-
-                    pages.append(
-                        (page_number, page.get_text())
-                    )
+            pages = self._extract_pdf_pages(path)
 
         else:
 
@@ -185,11 +238,9 @@ class KnowledgeEngine:
 
             coverage = overlap / len(query_words)
 
-            # Require meaningful keyword overlap.
             if overlap == 0 or coverage < 0.25:
                 continue
 
-            # BM25 fallback for small document collections.
             final_score = max(
                 float(score),
                 float(overlap)

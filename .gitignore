@@ -1,18 +1,48 @@
+
+# Python environment and cache
 .venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .mypy_cache/
 .coverage
+
+# Environment secrets
 .env
 .env.*
 !.env.example
+
+# Frontend dependencies and builds
 frontend/node_modules/
 frontend/dist/
+
+# Uploaded documents and runtime data
 data/
 
+# Temporary logs
+*.log
+
+# Backup and recovery files
+*backup*
+*.before-fallback
+*.broken-*
+*router-backup*
+*task12-backup*
+
+# Accidental PowerShell command-output files
+Get-Content
+*Get-Content*
+
+# Local test documents
 nex.pdf
 nexora_invalid.docx
 nexora_test.pdf
 nexora_test.txt
-nexora_test.txt
+main_before_fast_answer.py
+# Additional QA recovery backups
+*before_fix*
+*before_grounding*
+*.offline-backup
+
+# Local release backup
+README_before_release.md

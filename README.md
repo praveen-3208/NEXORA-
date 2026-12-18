@@ -1,31 +1,72 @@
 # NEXORA – Adaptive Resource-Aware Local Intelligence Platform
 
-NEXORA is a local intelligence platform designed to retrieve knowledge from uploaded documents while monitoring system resources and adapting its query-handling strategy.
+NEXORA is an adaptive, resource-aware local intelligence platform that combines system resource monitoring, intelligent query routing, document knowledge retrieval, local AI processing, caching, and evidence verification.
 
-## 🚀 Features
+It is designed to select suitable processing strategies according to query complexity and available system resources, while supporting local document-based question answering.
 
-- **Knowledge Search:** Search information from uploaded PDF and TXT documents.
-- **Document Processing:** Extract text, split it into chunks, and index content for retrieval.
-- **Resource Monitoring:** Monitor CPU usage and available RAM.
-- **Adaptive Query Routing:** Classify queries and select a processing strategy based on query complexity and system resources.
-- **Query Caching:** Store repeated search results temporarily to improve response time.
-- **Search History:** Maintain search records using SQLite.
-- **Evidence Verification:** Estimate keyword overlap between queries and retrieved evidence.
-- **Web Dashboard:** Monitor system resources, search documents, upload files, and view search history.
+## Features
 
-## 🛠️ Technology Stack
+- **CPU Monitoring:** Tracks CPU utilization.
+- **RAM Monitoring:** Monitors available system memory.
+- **Adaptive Query Routing:** Selects processing strategies based on query complexity and system resources.
+- **FAST Retrieval:** Uses lightweight BM25-based retrieval for simple queries.
+- **Local AI Processing:** Integrates Ollama with the `qwen2.5:1.5b` model for complex queries.
+- **Knowledge Retrieval:** Supports PDF and TXT document ingestion and search.
+- **Response Caching:** Reduces repeated query processing time.
+- **Evidence Verification:** Estimates retrieval support using query-term coverage and evidence relevance.
+- **Search History:** Stores search records using SQLite.
+- **Web Dashboard:** Provides a frontend for monitoring, document interaction, and adaptive routing.
+
+## Technology Stack
 
 | Component | Technology |
 |---|---|
 | Frontend | React, Vite |
 | Backend | Python, FastAPI |
 | Database | SQLite |
-| Document Extraction | PyMuPDF |
 | Retrieval | BM25 and keyword matching |
+| Local AI | Ollama, Qwen 2.5 1.5B |
+| Document Processing | PyMuPDF and supported extraction tools |
 | Resource Monitoring | psutil |
 | Testing | pytest |
 
-## 🏗️ Project Structure
+## Architecture
+
+```text
+User Query
+    |
+    v
+Resource Monitoring
+(CPU and RAM)
+    |
+    v
+Intelligent Query Router
+    |
+    +----------------------+
+    |                      |
+    v                      v
+FAST Retrieval          LOCAL AI
+(BM25 Search)           (Ollama)
+    |                      |
+    +----------+-----------+
+               |
+               v
+       Knowledge Retrieval
+               |
+               v
+       Evidence Verification
+               |
+               v
+        Response Caching
+               |
+               v
+          API Response
+               |
+               v
+         React Dashboard
+```
+
+## Project Structure
 
 ```text
 NEXORA/
@@ -33,6 +74,9 @@ NEXORA/
 │   ├── app/
 │   │   ├── cache/
 │   │   ├── database/
+│   │   ├── llm/
+│   │   │   ├── ollama_client.py
+│   │   │   └── qa_engine.py
 │   │   ├── monitoring/
 │   │   ├── retrieval/
 │   │   ├── router/
@@ -44,15 +88,12 @@ NEXORA/
 │   ├── src/
 │   └── package.json
 ├── tests/
-│   ├── test_api.py
-│   ├── test_cache.py
-│   ├── test_database.py
-│   ├── test_router.py
-│   └── test_verification.py
-└── .gitignore
+├── nexora_production_knowledge.txt
+├── .gitignore
+└── README.md
 ```
 
-## ⚙️ Installation and Setup
+## Installation and Setup
 
 ### 1. Clone the repository
 
@@ -61,7 +102,7 @@ git clone https://github.com/praveen-3208/NEXORA-.git
 cd NEXORA-
 ```
 
-### 2. Set up the Python environment
+### 2. Create Python environment
 
 ```powershell
 python -m venv .venv
@@ -74,33 +115,70 @@ python -m venv .venv
 pip install -r backend/requirements.txt
 ```
 
-### 4. Start the backend
+### 4. Install Ollama
+
+Install Ollama from:
+
+https://ollama.com/
+
+Download the local model:
+
+```powershell
+ollama pull qwen2.5:1.5b
+```
+
+Verify the model:
+
+```powershell
+ollama list
+```
+
+Ensure the Ollama service is running before using LOCAL AI processing.
+
+### 5. Start the backend
 
 From the project root:
 
 ```powershell
-uvicorn backend.app.main:app --reload
+uvicorn backend.app.main:app --host 127.0.0.1 --port 8002
 ```
 
-Backend: http://127.0.0.1:8000
+Backend:
 
-API documentation: http://127.0.0.1:8000/docs
+http://127.0.0.1:8002
 
-### 5. Start the frontend
+API documentation:
 
-Open a second terminal:
+http://127.0.0.1:8002/docs
+
+### 6. Start the frontend
+
+Open another terminal:
 
 ```powershell
 cd frontend
 npm install
+```
+
+Create `frontend/.env.local` with:
+
+```text
+VITE_API_URL=http://127.0.0.1:8002
+```
+
+Start the frontend:
+
+```powershell
 npm run dev
 ```
 
-Frontend: http://localhost:5173
+Frontend:
 
-Keep both servers running while using the application locally.
+http://localhost:5173
 
-## 🔌 API Endpoints
+Keep the backend, frontend, and Ollama service running while using LOCAL AI functionality.
+
+## API Endpoints
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -109,47 +187,61 @@ Keep both servers running while using the application locally.
 | GET | `/api/v1/cache/status` | Cache statistics |
 | GET | `/api/v1/database/status` | Database status |
 | GET | `/api/v1/database/history` | Search history |
-| POST | `/api/v1/route` | Query routing |
+| POST | `/api/v1/route` | Intelligent query routing |
 | POST | `/api/v1/knowledge/upload` | Upload documents |
 | POST | `/api/v1/knowledge/search` | Search document knowledge |
 
-## 🧪 Run Tests
+## Testing
 
-From the project root with the virtual environment activated:
+Run the backend test suite:
 
 ```powershell
 python -m pytest tests/ -v
 ```
 
-### Current Test Results
+### Latest verified results
 
-- Backend tests: **26 passed**
-- Frontend production build: **Successful**
+- Backend automated tests: **26 passed**
+- Backend Python compilation: Successful
+- Ollama client and QA engine syntax checks: Successful
+- Frontend production build: Successful
+- FAST retrieval routing: Tested successfully
+- LOCAL AI routing: Tested successfully
+- Evidence-based low-confidence response: Tested successfully
 
-## 📌 Current Implementation Notes
+These results describe the tested local version and should be rerun after future code changes.
 
-- Document ingestion supports PDF and TXT files.
-- Retrieval uses BM25 and keyword-based matching, not embedding-based semantic search.
-- Query routing uses rule-based classification and system resource thresholds.
-- Evidence confidence is based on keyword overlap; it is not a guarantee of factual correctness.
-- Query cache is stored in memory and resets when the backend restarts.
-- Search history is stored in SQLite.
+## Evidence and Reliability Notes
 
-## 🔮 Future Improvements
+- Retrieval uses BM25 and keyword-based matching.
+- Evidence confidence estimates retrieval support; it is not a guarantee of factual correctness.
+- When retrieved evidence is insufficient, NEXORA can return extracted document evidence and identify missing details.
+- Local AI responses depend on the availability of the configured Ollama model.
+- Cache data is held in memory and resets when the backend restarts.
+- Offline processing depends on locally available models and documents.
+
+## Deployment
+
+**Frontend:** https://nexora-three-coral.vercel.app
+
+**Backend:** https://nexora-backend-p2dp.onrender.com
+
+**GitHub:** https://github.com/praveen-3208/NEXORA-
+
+Note: The deployment URLs are the configured project addresses. Local Ollama processing requires a separately available local Ollama service; it should not be assumed to run on the hosted backend.
+
+## Future Improvements
 
 - Semantic search using embedding models.
-- More advanced retrieval and evidence evaluation.
-- Improved adaptive processing strategies.
+- Stronger claim-level evidence verification.
+- Expanded QA-engine automated tests.
+- Frontend code splitting and performance optimization.
 - Authentication and user management.
-- Cloud deployment and persistent document storage.
-- Expanded automated testing.
-
-## 👨‍💻 Project
-
-**NEXORA – Adaptive Resource-Aware Local Intelligence Platform**
-
-GitHub: https://github.com/praveen-3208/NEXORA-
+- Persistent cloud document storage.
+- Improved deployment monitoring.
 
 ---
 
-*Built as a software-based local intelligence platform.*
+**NEXORA – Adaptive Resource-Aware Local Intelligence Platform**
+
+Built as a software-based local intelligence platform.
